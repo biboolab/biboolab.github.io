@@ -1,0 +1,23 @@
+{
+  "name": "Demo Cafe",
+  "tagline": "Kopi & kek, fresh every morning",
+  "intro": "TEST PAGE - fake links. A cosy little cafe in Kuantan.",
+  "colors": {
+    "primary": "#2F5D50",
+    "accent": "#D98C5F",
+    "background": "#F6F1EA",
+    "text": "#1F2A27"
+  },
+  "links": {
+    "whatsapp": "012-345 6789",
+    "whatsapp_message": "Hi Demo Cafe, saya nak tempah meja",
+    "instagram": "https://www.instagram.com/democafe.example/",
+    "tiktok": "https://www.tiktok.com/@democafe.example",
+    "facebook": "https://www.facebook.com/democafe.example",
+    "google_maps": "https://maps.google.com/?q=Kuantan",
+    "shopee": "https://shopee.com.my/democafe.example",
+    "website": "https://example.com",
+    "phone": "09-123 4567",
+    "email": "hello@example.com"
+  }
+}

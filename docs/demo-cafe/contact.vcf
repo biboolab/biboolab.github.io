@@ -1,0 +1,19 @@
+BEGIN:VCARD
+VERSION:3.0
+FN:Demo Cafe
+N:;Demo Cafe;;;
+ORG:Demo Cafe
+TITLE:Kopi & kek\, fresh every morning
+TEL;TYPE=CELL:+60123456789
+TEL;TYPE=WORK,VOICE:+6091234567
+EMAIL;TYPE=INTERNET:hello@example.com
+URL:https://biboolab.github.io/demo-cafe/
+URL;TYPE=WHATSAPP:https://wa.me/60123456789?text=Hi%20Demo%20Cafe%2C%20saya%20nak%20tempah%20meja
+URL;TYPE=INSTAGRAM:https://www.instagram.com/democafe.example/
+URL;TYPE=TIKTOK:https://www.tiktok.com/@democafe.example
+URL;TYPE=FACEBOOK:https://www.facebook.com/democafe.example
+URL;TYPE=GOOGLE-MAPS:https://maps.google.com/?q=Kuantan
+URL;TYPE=SHOPEE:https://shopee.com.my/democafe.example
+URL;TYPE=WEBSITE:https://example.com
+NOTE:TEST PAGE - fake links. A cosy little cafe in Kuantan.
+END:VCARD

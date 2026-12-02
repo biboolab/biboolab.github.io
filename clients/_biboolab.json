@@ -1,0 +1,20 @@
+{
+  "name": "Biboo Lab",
+  "tagline": "Connect in one tap",
+  "intro": "NFC stands, NFC keychains and custom 3D printing in Kuantan.",
+  "logo_includes_tagline": true,
+  "logo_includes_name": true,
+  "colors": {
+    "primary": "#1E1B18",
+    "accent": "#E8A33D",
+    "background": "#FBF8F3",
+    "text": "#1E1B18"
+  },
+  "links": {
+    "whatsapp": "014-302 1032",
+    "whatsapp_message": "Hi Biboo Lab, saya berminat dengan produk NFC anda",
+    "instagram": "https://www.instagram.com/biboolab/",
+    "tiktok": "https://www.tiktok.com/@reaganlab11",
+    "facebook": "https://www.facebook.com/share/1Jtkb1HpFz/"
+  }
+}

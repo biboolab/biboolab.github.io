@@ -1,0 +1,61 @@
+// =====================================================================
+// EXAMPLE CLIENT FILE - copy this file to make a new client.
+// Files starting with "_" are NOT published, so this one is safe to keep.
+//
+// 1. Copy it and rename the copy to the client's web name, e.g.
+//      clients/kedai-kopi-ali.json
+//    -> page will be  https://biboolab.github.io/kedai-kopi-ali/
+//    Use only lowercase letters, numbers and dashes in the file name.
+// 2. Lines starting with // are notes for you. You may delete them.
+// 3. Delete any link the client does not have (or leave it as "").
+//    Buttons only appear for links that are filled in.
+// =====================================================================
+{
+  // Business name (required). Shown big at the top and saved in the contact card.
+  "name": "Kedai Kopi Ali",
+
+  // Short line under the name (optional).
+  "tagline": "Kopi kampung sejak 1985",
+
+  // One or two sentences about the business (optional).
+  "intro": "Traditional coffee and nasi lemak in Kuantan town.",
+
+  // Set to true if the client's logo picture already shows the business name
+  // (then the name is not printed again under the logo). Default: false.
+  "logo_includes_name": false,
+
+  // Set to true if the logo picture already shows the tagline. Default: false.
+  "logo_includes_tagline": false,
+
+  // The client's brand colours, in #RRGGBB form. Any you leave out use Biboo Lab colours.
+  "colors": {
+    // Button colour (text on the buttons turns white or black automatically)
+    "primary": "#7A3E1D",
+    // "Save Contact" button + small line under the header
+    "accent": "#E8A33D",
+    // Page background
+    "background": "#FBF8F3",
+    // Main text colour
+    "text": "#1E1B18"
+  },
+
+  "links": {
+    // Malaysian number, any format: "012-345 6789", "0123456789", "+60 12-345 6789"
+    "whatsapp": "012-345 6789",
+    // Message already typed in WhatsApp when the customer taps the button (optional)
+    "whatsapp_message": "Hi Kedai Kopi Ali, saya nak tanya",
+
+    // Full links, copied from the browser address bar (must start with https://)
+    "instagram": "https://www.instagram.com/kedaikopiali/",
+    "tiktok": "https://www.tiktok.com/@kedaikopiali",
+    "facebook": "https://www.facebook.com/kedaikopiali",
+
+    // Optional extras (shown in this order, after the four above)
+    "google_maps": "https://maps.app.goo.gl/xxxxxxxx",
+    "shopee": "https://shopee.com.my/kedaikopiali",
+    "website": "https://kedaikopiali.com",
+    // Number for a normal phone call button
+    "phone": "09-512 3456",
+    "email": "hello@kedaikopiali.com"
+  }
+}

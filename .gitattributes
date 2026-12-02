@@ -1,0 +1,3 @@
+* text=auto eol=lf
+*.vcf -text
+*.png binary
