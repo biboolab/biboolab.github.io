@@ -61,6 +61,7 @@ ICONS = {
     "website": '<circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18z"/>',
     "phone": '<path d="M21 16.5v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 1.1 3.8 2 2 0 0 1 3.1 1.6h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L7.1 9.5a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z" transform="translate(1 1) scale(.92)"/>',
     "email": '<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/>',
+    "extra": '<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/>',
     "save": '<circle cx="9" cy="8" r="4"/><path d="M2 21v-1a6 6 0 0 1 6-6h2a6 6 0 0 1 4 1.5"/><path d="M19 14v7M15.5 17.5h7"/>',
 }
 
@@ -76,7 +77,7 @@ BUTTONS = [
     ("phone", "Call us"),
     ("email", "Email us"),
 ]
-KNOWN_LINK_KEYS = {k for k, _ in BUTTONS} | {"whatsapp_message"}
+KNOWN_LINK_KEYS = {k for k, _ in BUTTONS} | {"whatsapp_message", "extra"}
 
 
 # ---------------------------------------------------------------- helpers
@@ -191,6 +192,24 @@ def build_links(data, fname):
             href = val
             ext = True
         out.append((key, label, href, ext))
+    # Extra buttons: "extra": [{"label": "...", "url": "..."}], shown after the standard ones.
+    # url can be a full https:// link, or a page on this site such as "demo-cafe/".
+    extras = links.get("extra") or []
+    if not isinstance(extras, list):
+        fail(f"{fname}: 'extra' must be a list like [{{\"label\": \"...\", \"url\": \"...\"}}].")
+    for item in extras:
+        label = str((item or {}).get("label", "")).strip()
+        url = str((item or {}).get("url", "")).strip()
+        if not label or not url:
+            fail(f"{fname}: every 'extra' button needs a 'label' and a 'url'.")
+        if url.startswith(("https://", "http://")):
+            out.append(("extra", label, url, True))
+        elif re.match(r"^[a-z0-9-]+/$", url):
+            if not (CLIENTS / f"{url[:-1]}.json").exists():
+                fail(f"{fname}: extra button '{label}' points to '{url}', but clients/{url[:-1]}.json does not exist.")
+            out.append(("extra", label, url, False))
+        else:
+            fail(f"{fname}: extra button url '{url}' must start with https:// or be a client page like 'demo-cafe/'.")
     return out
 
 
@@ -209,7 +228,7 @@ def make_vcard(data, links):
         lines.append(f"EMAIL;TYPE=INTERNET:{vcard_escape(raw['email'])}")
     lines.append(f"URL:{data['_page_url']}")
     for key, label, href, ext in links:
-        if ext:
+        if ext and key != "extra":
             lines.append(f"URL;TYPE={label.upper().replace(' ', '-')}:{href}")
     note = data.get("intro") or data.get("tagline")
     if note:
@@ -326,7 +345,8 @@ def build_page(fname, data, slug, template):
     btns = []
     for key, label, href, ext in links:
         target = ' target="_blank" rel="noopener noreferrer"' if ext else ""
-        btns.append(f'<a href="{esc(href)}"{target}>{_SVG.format(ICONS[key])}<span>{esc(label)}</span></a>')
+        cls = ' class="extra"' if key == "extra" else ""
+        btns.append(f'<a{cls} href="{esc(href)}"{target}>{_SVG.format(ICONS[key])}<span>{esc(label)}</span></a>')
     btns.append(f'<a class="save" href="contact.vcf" download="{esc(re.sub(r"[^A-Za-z0-9]+", "-", name).strip("-") or "contact")}.vcf">'
                 f'{_SVG.format(ICONS["save"])}<span>Save Contact</span></a>')
 

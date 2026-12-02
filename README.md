@@ -59,7 +59,7 @@ The QR code and NFC tag don't change, so you don't need to reprint anything.
 3. Build and deploy. The page goes offline within a few minutes.
 
 **Example: remove the test client demo-cafe:** delete `clients/demo-cafe.json` and
-`client-assets/demo-cafe/`, then build and deploy.
+`client-assets/demo-cafe/`, remove the `"extra"` demo button from `clients/_biboolab.json`, then build and deploy.
 
 ## The JSON format
 
@@ -86,13 +86,21 @@ The QR code and NFC tag don't change, so you don't need to reprint anything.
     "shopee": "https://shopee.com.my/...",
     "website": "https://...",
     "phone": "09-512 3456",                // a "Call us" button
-    "email": "hello@example.com"
+    "email": "hello@example.com",
+    "extra": [                             // optional extra buttons, shown last (outlined)
+      { "label": "Menu", "url": "https://..." },
+      { "label": "See a demo page", "url": "demo-cafe/" }   // a page on this site
+    ]
   }
 }
 ```
 
 Buttons always appear in this order: WhatsApp, Instagram, TikTok, Facebook, Google Maps, Shopee,
-Website, Call, Email, and **Save Contact** at the end (on every page).
+Website, Call, Email, then any "extra" buttons, and **Save Contact** at the end (on every page).
+
+My page has an extra button **"See a demo page"** that opens demo-cafe, so I can show it to customers.
+If you delete demo-cafe, also remove that `extra` part from `clients/_biboolab.json`. The build stops
+with a clear message if you forget.
 Client pages always show a small "Want a page like this? Biboo Lab" line at the bottom.
 
 Rules:

@@ -56,6 +56,12 @@
     "website": "https://kedaikopiali.com",
     // Number for a normal phone call button
     "phone": "09-512 3456",
-    "email": "hello@kedaikopiali.com"
+    "email": "hello@kedaikopiali.com",
+
+    // Your own extra buttons (optional), shown after all the others, as outlined buttons.
+    // "url" is a full https:// link, or another page on this site like "demo-cafe/".
+    "extra": [
+      { "label": "Menu", "url": "https://kedaikopiali.com/menu" }
+    ]
   }
 }
