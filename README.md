@@ -82,6 +82,8 @@ The QR code and NFC tag don't change, so you don't need to reprint anything.
     "instagram": "https://www.instagram.com/...",
     "tiktok": "https://www.tiktok.com/@...",
     "facebook": "https://www.facebook.com/...",
+    "linkedin": "https://www.linkedin.com/in/...",
+    "github": "https://github.com/...",
     "google_maps": "https://maps.app.goo.gl/...",
     "shopee": "https://shopee.com.my/...",
     "website": "https://...",
@@ -95,7 +97,7 @@ The QR code and NFC tag don't change, so you don't need to reprint anything.
 }
 ```
 
-Buttons always appear in this order: WhatsApp, Instagram, TikTok, Facebook, Google Maps, Shopee,
+Buttons always appear in this order: WhatsApp, Instagram, TikTok, Facebook, LinkedIn, GitHub, Google Maps, Shopee,
 Website, Call, Email, then any "extra" buttons, and **Save Contact** at the end (on every page).
 
 My page has an extra button **"See a demo page"** that opens demo-cafe, so I can show it to customers.
